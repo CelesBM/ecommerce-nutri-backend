@@ -1,0 +1,36 @@
+{
+  "name": "ecommerce-backend",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@types/react": "^19.1.10",
+    "airtable": "^0.12.2",
+    "algoliasearch": "^5.37.0",
+    "cors": "^2.8.5",
+    "date-fns": "^4.1.0",
+    "firebase-admin": "^13.4.0",
+    "jsonwebtoken": "^9.0.2",
+    "micro-method-router": "^0.1.0",
+    "next": "^15.4.7",
+    "nodemailer": "^7.0.6",
+    "parse-bearer-token": "^1.0.1",
+    "random-seed": "^0.3.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "save": "^2.9.0",
+    "typescript": "^5.9.2",
+    "yup": "^1.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.3.0"
+  }
+}
