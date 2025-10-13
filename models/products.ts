@@ -23,15 +23,6 @@ export class Product {
       searchParams.filters = `stock:"true"`;
     }
 
-    /*console.log("Algolia searchParams:", {
-      query,
-      hitsPerPage: limit,
-      page: algoliaOffset,
-      filters: stock !== undefined ? `stock:"${stock}"` : 'stock:"true"',
-    });
-
-    console.log("Algolia searchParams FINAL:", searchParams);*/
-
     const response = await client.searchSingleIndex({
       indexName: this.index,
       searchParams,

@@ -20,7 +20,15 @@ const handler = methods({
       const userId = userData.userId;
 
       const response = await createNewOrder(productId as string, userId);
-      res.send({ response });
+
+      res.send({
+        productId: productId,
+        userData: userData,
+        message: "Orden creada correctamente",
+        orderId: response.orderId,
+        payment_url: response.init_point,
+        test_payment_url: response.sandbox_init_point,
+      });
     } catch (err) {
       res.status(400).send({ error_message: err.message || err });
     }

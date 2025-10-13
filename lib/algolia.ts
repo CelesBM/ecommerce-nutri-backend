@@ -6,7 +6,6 @@ export const client = algoliasearch(
 );
 export const indexName = "products";
 
-// helper para obtener el índice con métodos listos
 export const productsIndex = {
   search: (query: string, params = {}) =>
     client.searchSingleIndex({

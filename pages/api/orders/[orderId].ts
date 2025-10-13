@@ -13,7 +13,7 @@ const handler = methods({
     try {
       const { orderId } = req.query;
       const order = await getOneOrder(orderId);
-      console.log(order);
+      console.log("order", order);
       res.status(200).send(order);
     } catch (err) {
       res.status(400).send({ error_message: err.message || err });

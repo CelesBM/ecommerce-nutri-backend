@@ -17,9 +17,7 @@ const handler = methods({
     const { limit, offset } = getOffsetAndLimitFromReq(req, 10, 1000);
     const query = req.query.q as string;
     const stockParam = req.query.stock;
-    //console.log("stockparam", stockParam);
     const stock = stockParam as string;
-    //console.log("query:", query, "stock:", stock);
     const products = await getProducts(query, limit, offset, stock);
     res.send(products);
   },

@@ -24,7 +24,8 @@ class Order {
     const orderId = docData.id;
     return { orderData, orderId };
   }
-  /* static async updateOrder(external_reference, status) {
+
+  static async updateOrder(external_reference, status) {
     const result = await collection
       .where("preference.external_reference", "==", external_reference)
       .get();
@@ -36,7 +37,7 @@ class Order {
 
       const updatedData = {
         preference: docData.preference,
-        productID: docData.productID,
+        productID: docData.productId,
         status: status ? status : docData.status,
         userId: docData.userId,
       };
@@ -48,7 +49,7 @@ class Order {
       return null;
     }
   }
-  */ static async getAllIds(userId) {
+  static async getAllIds(userId) {
     const result = await collection.where("userId", "==", userId).get();
     if (result.docs.length) {
       const docData = result.docs;
@@ -60,10 +61,6 @@ class Order {
     }
   }
   static async getOneOrder(orderId) {
-    //(external_reference)
-    /*const result = await collection
-      .where("preference.external_reference", "==", external_reference)
-      .get();*/
     const orderRef = collection.doc(orderId);
     const snap = await orderRef.get();
 
@@ -72,21 +69,21 @@ class Order {
     }
     return { id: snap.id, ...snap.data() };
   }
-  /* static async deleteOrder(external_reference) {
+
+  static async deleteOrder(external_reference) {
     const result = await collection
       .where("preference.external_reference", "==", external_reference)
       .get();
 
     if (result.docs.length) {
-      const firstDoc = result.docs[0];
-      const docRef = firstDoc.ref;
-
+      const resDoc = result.docs[0];
+      const docRef = resDoc.ref;
       const deletedDoc = await docRef.delete();
-      return { message: "order successfully deleted", deletedDoc };
+      return { message: "the order is successfully deleted", deletedDoc };
     } else {
       return null;
     }
-  }*/
+  }
 }
 
 export { Order };
